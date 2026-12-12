@@ -56,3 +56,30 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Library system features
+
+The app includes:
+
+- A searchable book catalog with ISBN, publisher, category, availability filters, cover images, and private PDF/EPUB downloads.
+- Copy-level inventory with generated barcode IDs, QR labels, shelf locations, and lost/damaged tracking.
+- Member accounts and admin-managed member/staff/admin roles and borrowing limits.
+- Staff checkouts and returns, member loan history and renewals, reservations with pickup holds, and overdue fines.
+- Daily due-date/overdue email and in-app reminders, book reviews, admin reports, and audit history.
+
+Existing installations should back up their database, then run `php artisan migrate` to apply the library feature migration. Use `php artisan storage:link` to serve cover images; digital files stay on Laravel's private local disk and are downloaded through an authenticated route.
+
+Loan and fine defaults can be customized with these environment variables:
+
+| Variable | Default |
+| --- | ---: |
+| `LIBRARY_LOAN_DAYS` | 14 |
+| `LIBRARY_MAX_LOANS` | 5 |
+| `LIBRARY_MAX_RESERVATIONS` | 5 |
+| `LIBRARY_MAX_RENEWALS` | 1 |
+| `LIBRARY_FINE_PER_DAY` | 0.50 |
+| `LIBRARY_RESERVATION_HOLD_DAYS` | 3 |
+
+Set up Laravel's scheduler in production (run `php artisan schedule:run` each minute) for daily reminders and reservation expiry. Configure a working Laravel mail transport to send email; database notifications remain available in the app. In local development, `php artisan schedule:work` runs the scheduler continuously.
+
+New self-registered accounts are members. Accounts registered before this upgrade were assigned the `staff` role; review those roles and adjust them in the Members screen. Promote the first administrator through a trusted administrative process by updating the intended user's `role` to `admin`.

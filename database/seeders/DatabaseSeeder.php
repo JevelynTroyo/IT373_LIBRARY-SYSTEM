@@ -2,10 +2,12 @@
 
 namespace Database\Seeders;
 
+use App\Models\Book;
+use App\Models\BookCopy;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use App\Models\Book;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -16,21 +18,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
         User::factory()->create([
-            'name' => 'Admin Tester',
-            'email' => 'admin@example.com',
-            'role' => 'admin',
+            'name' => 'Test User',
+            'email' => 'user@example.com',
         ]);
-        User::factory()->create([
-            'name' => 'Staff Tester',
-            'email' => 'staff@example.com',
-            'role' => 'staff',
-        ]);
-
 
         $this->call([CategorySeeder::class, BookSeeder::class]);
-        Book::factory()->count(50)->create();
+        Book::factory()->count(50)->create()->each(function (Book $book): void {
+            BookCopy::create([
+                'book_id' => $book->id,
+                'barcode' => 'LIB'.Str::upper(Str::random(10)),
+            ]);
+        });
     }
 }

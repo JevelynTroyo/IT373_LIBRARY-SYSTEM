@@ -13,6 +13,9 @@
         @error('cover')
             <span>{{ $message }}</span>
         @enderror
+        <label>Replace digital book (PDF or EPUB)</label>
+        <input type="file" name="digital_file" accept=".pdf,.epub">
+        @error('digital_file')<small>{{ $message }}</small>@enderror
 
 
         @method('PUT')
@@ -30,6 +33,12 @@
         @error('author')
             <small>{{ $message }}</small>
         @enderror
+        <label>ISBN <input type="text" name="isbn" value="{{ old('isbn', $book->isbn) }}"></label>
+        @error('isbn')<small>{{ $message }}</small>@enderror
+        <label>Publisher <input type="text" name="publisher" value="{{ old('publisher', $book->publisher) }}"></label>
+        @error('publisher')<small>{{ $message }}</small>@enderror
+        <label>Description <textarea name="description">{{ old('description', $book->description) }}</textarea></label>
+        @error('description')<small>{{ $message }}</small>@enderror
 
         <label>Year
             <input type="text" name="year" value="{{ old('year', $book->year) }}"

@@ -8,6 +8,9 @@
         @error('cover')
             <span>{{ $message }}</span>
         @enderror
+        <label>Digital book (PDF or EPUB, max 20 MB)</label>
+        <input type="file" name="digital_file" accept=".pdf,.epub">
+        @error('digital_file')<small>{{ $message }}</small>@enderror
 
         <label>Title
             <input type="text" name="title" value="{{ old('title') }}" @error('title') aria-invalid="true" @enderror>
@@ -21,6 +24,12 @@
         @error('author')
             <small>{{ $message }}</small>
         @enderror
+        <label>ISBN <input type="text" name="isbn" value="{{ old('isbn') }}"></label>
+        @error('isbn')<small>{{ $message }}</small>@enderror
+        <label>Publisher <input type="text" name="publisher" value="{{ old('publisher') }}"></label>
+        @error('publisher')<small>{{ $message }}</small>@enderror
+        <label>Description <textarea name="description">{{ old('description') }}</textarea></label>
+        @error('description')<small>{{ $message }}</small>@enderror
 
         <label>Year
             <input type="text" name="year" value="{{ old('year') }}" @error('year') aria-invalid="true" @enderror>
@@ -28,6 +37,10 @@
         @error('year')
             <small>{{ $message }}</small>
         @enderror
+        <label>Number of copies
+            <input type="number" name="copies" min="1" max="500" value="{{ old('copies', 1) }}" required>
+        </label>
+        @error('copies')<small>{{ $message }}</small>@enderror
         <label>Category
             <select name="category_id">
                 <option value="">-- Choose a category --</option>
